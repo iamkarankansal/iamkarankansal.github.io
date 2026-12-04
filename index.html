@@ -798,7 +798,8 @@ section{ padding-block:clamp(64px,8vw,112px); position:relative; }
   -webkit-text-fill-color:transparent; color:transparent;
 }
 
-.modal-links{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+.modal-links{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:30px; }
+.modal-note{ font-size:13px; color:var(--text-3); }
 
 .modal-block{ margin-bottom:30px; }
 .modal-block:last-child{ margin-bottom:0; }
@@ -1057,14 +1058,15 @@ body.locked{ overflow:hidden; }
         </div>
 
         <h1>Karan Kansal</h1>
-        <p class="role">Software Engineer</p>
+        <p class="role">Software Engineer — Backend, Full-Stack &amp; Applied AI</p>
 
         <p class="intro">
-          I build production backends and the agentic AI layers on top of them — layered
-          <b>Spring Boot</b> services, retrieval grounded in real documents with
-          <b>pgvector</b> and <b>Qdrant</b>, and <b>LangGraph</b> agents that plan, act and
-          reflect. Most recently at <b>Yamaha Motor Solutions</b>, shipping backend modules
-          and REST APIs across a full-stack architecture.
+          I build production backends and the AI layers on top of them — layered
+          <b>Spring Boot</b> services, RAG grounded in real documents with
+          <b>pgvector</b> and <b>Qdrant</b>, real-time voice agents on <b>LiveKit</b>, and
+          <b>LangGraph</b> agents that plan, act and reflect. I've shipped two live products,
+          <b>Accountable.ai</b> and <b>PeaceCore</b>, and most recently built backend modules
+          and REST APIs at <b>Yamaha Motor Solutions</b>.
         </p>
 
         <div class="hero-actions">
@@ -1156,26 +1158,26 @@ body.locked{ overflow:hidden; }
       <div class="exp-top">
         <div>
           <h3 class="exp-co">Yamaha Motor Solutions</h3>
-          <div class="exp-role">Graduate Engineer Trainee</div>
+          <div class="exp-role">Software Engineer Intern</div>
         </div>
         <div class="exp-meta">
           Jan 2026 — Aug 2026<br>
-          India
+          Faridabad, India
         </div>
       </div>
 
       <ul class="bullets">
-        <li><span class="dot b"></span><span>Designed and implemented <b>5+ backend modules</b> using <b>Spring Boot MVC</b>, enforcing separation of concerns and improving maintainability and testability of business logic.</span></li>
-        <li><span class="dot c"></span><span>Built and integrated <b>15+ RESTful APIs</b> using Controller, Facade, Service and Repository layers with <b>Spring Data JPA</b> for database persistence.</span></li>
+        <li><span class="dot b"></span><span>Designed and implemented <b>5+ backend modules</b> — Recruitment &amp; Onboarding, Leave Management, Exit Management and more — using <b>Spring Boot MVC</b> and object-oriented design, enforcing separation of concerns and improving maintainability and testability of business logic.</span></li>
+        <li><span class="dot c"></span><span>Built and integrated <b>15+ RESTful APIs</b> on a multi-tiered Controller, Facade, Service and Repository design with <b>Spring Data JPA (Hibernate)</b> for database persistence.</span></li>
         <li><span class="dot o"></span><span>Designed <b>10+ JPA entity models</b> mapped to <b>PostgreSQL</b> tables, with DTOs, Bean Validation and centralized exception handling for consistent API responses.</span></li>
         <li><span class="dot"></span><span>Developed responsive frontend features in <b>Angular</b> and <b>Vue.js</b>, integrating UI components with Spring Boot REST APIs across multiple application workflows.</span></li>
-        <li><span class="dot p"></span><span>Collaborated with <b>5+ developers</b> across frontend and backend teams using <b>Git</b>, contributing to scalable full-stack application architecture and feature delivery.</span></li>
+        <li><span class="dot p"></span><span>Collaborated with <b>5+ developers</b> across frontend and backend teams in an <b>Agile/Scrum</b> setup (Git, Jira), contributing to scalable full-stack application architecture and sprint-based feature delivery.</span></li>
       </ul>
 
       <div class="chips">
         <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span>
-        <span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">Angular</span>
-        <span class="chip">Vue.js</span><span class="chip">Git</span>
+        <span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span>
+        <span class="chip">Angular</span><span class="chip">Vue.js</span><span class="chip">Git</span><span class="chip">Jira</span>
       </div>
     </div>
   </div>
@@ -1196,65 +1198,86 @@ body.locked{ overflow:hidden; }
         <h4><span class="dot p"></span>AI &amp; Agentic Systems</h4>
         <div class="chips">
           <span class="chip solid">LLM Agents</span><span class="chip solid">RAG</span>
-          <span class="chip">LangChain</span><span class="chip">LangGraph</span>
+          <span class="chip">Tool Calling</span><span class="chip">LangGraph</span>
+          <span class="chip">LangChain</span><span class="chip">Spring AI</span>
           <span class="chip">MCP</span><span class="chip">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="skill-card rise">
+        <h4><span class="dot o"></span>Voice AI</h4>
+        <div class="chips">
+          <span class="chip solid">LiveKit Agents</span><span class="chip">WebRTC</span>
+          <span class="chip">OpenAI Realtime</span><span class="chip">Gemini Live</span>
+          <span class="chip">Speech-to-Speech</span>
         </div>
       </div>
 
       <div class="skill-card rise">
         <h4><span class="dot c"></span>AI Infra &amp; Vector Search</h4>
         <div class="chips">
-          <span class="chip solid">Qdrant</span><span class="chip">pgvector</span>
-          <span class="chip">Neo4j</span><span class="chip">MongoDB</span>
-          <span class="chip">PostgreSQL</span>
+          <span class="chip solid">Qdrant</span><span class="chip solid">pgvector</span>
+          <span class="chip">OpenAI &amp; Gemini Embeddings</span><span class="chip">Neo4j</span>
+        </div>
+      </div>
+
+      <div class="skill-card rise">
+        <h4><span class="dot b"></span>Databases</h4>
+        <div class="chips">
+          <span class="chip solid">PostgreSQL</span><span class="chip">MongoDB</span>
+          <span class="chip">Supabase</span><span class="chip">Flyway</span><span class="chip">SQL</span>
         </div>
       </div>
 
       <div class="skill-card rise">
         <h4><span class="dot b"></span>Languages</h4>
         <div class="chips">
-          <span class="chip solid">Python</span><span class="chip solid">Java</span>
-          <span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">C++</span>
+          <span class="chip solid">Java (17, 21)</span><span class="chip solid">Python</span>
+          <span class="chip">TypeScript</span><span class="chip">JavaScript</span>
+          <span class="chip">SQL</span><span class="chip">C++</span>
         </div>
       </div>
 
       <div class="skill-card rise">
         <h4><span class="dot o"></span>Backend &amp; Frameworks</h4>
         <div class="chips">
-          <span class="chip solid">Spring Boot</span><span class="chip solid">FastAPI</span>
-          <span class="chip">Spring Data JPA</span><span class="chip">Spring Security</span>
-          <span class="chip">Spring AI</span><span class="chip">REST APIs</span>
+          <span class="chip solid">Spring Boot 3.x</span><span class="chip solid">FastAPI</span>
+          <span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span>
+          <span class="chip">Spring Security</span><span class="chip">SQLAlchemy</span>
+          <span class="chip">REST APIs</span><span class="chip">JWT</span>
         </div>
       </div>
 
       <div class="skill-card rise">
-        <h4><span class="dot b"></span>Frontend</h4>
+        <h4><span class="dot p"></span>Frontend &amp; Mobile</h4>
         <div class="chips">
+          <span class="chip solid">React</span><span class="chip">React Native (Expo)</span>
           <span class="chip">Angular</span><span class="chip">Vue.js</span>
-          <span class="chip">React</span><span class="chip">TypeScript</span>
-          <span class="chip">Streamlit</span>
+          <span class="chip">Tailwind CSS</span><span class="chip">Streamlit</span>
         </div>
       </div>
 
       <div class="skill-card rise">
-        <h4><span class="dot c"></span>Tools &amp; Platforms</h4>
+        <h4><span class="dot c"></span>Tools &amp; Cloud</h4>
         <div class="chips">
-          <span class="chip">Docker</span><span class="chip">Linux</span>
-          <span class="chip">Git / GitHub</span><span class="chip">AWS</span>
-          <span class="chip">Postman</span>
+          <span class="chip solid">AWS (EC2)</span><span class="chip solid">Docker</span>
+          <span class="chip">Docker Compose</span><span class="chip">GitHub Actions</span>
+          <span class="chip">Git / GitHub</span><span class="chip">Linux</span>
+          <span class="chip">Maven</span><span class="chip">Jira</span><span class="chip">Postman</span>
         </div>
       </div>
 
       <div class="skill-card wide rise">
         <h4><span class="dot"></span>CS Fundamentals</h4>
         <div class="chips">
-          <span class="chip">Data Structures &amp; Algorithms</span><span class="chip">DBMS</span>
-          <span class="chip">OOP</span><span class="chip">Computer Networks</span>
-          <span class="chip">System Design</span>
+          <span class="chip">Data Structures &amp; Algorithms</span><span class="chip">Object-Oriented Design</span>
+          <span class="chip">Complexity Analysis</span><span class="chip">DBMS</span>
+          <span class="chip">Computer Networks</span><span class="chip">System Design</span>
         </div>
       </div>
 
-      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PROJECTS ============ -->
@@ -1289,7 +1312,7 @@ body.locked{ overflow:hidden; }
             </div>
             <div>
               <h4>Oracle Certified Associate</h4>
-              <p>Java SE 8 Programmer (1Z0-808) — Oracle's associate-level certification for the Java language and platform.
+              <p>Java SE 8 Programmer (1Z0-808), scored 96% — Oracle's associate-level certification for the Java language and platform.
                  <a href="https://drive.google.com/file/d/1wKgCGbL0HONre7brla1lXdjcF3QJ1Gwq/view" target="_blank" rel="noopener" style="color:var(--purple);text-decoration:none;white-space:nowrap">View certificate ↗</a></p>
             </div>
           </div>
@@ -1309,8 +1332,8 @@ body.locked{ overflow:hidden; }
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div>
-              <h4>Full-stack team delivery</h4>
-              <p>Worked alongside 5+ developers across frontend and backend at Yamaha Motor Solutions, shipping features end to end.</p>
+              <h4>Two products live in production</h4>
+              <p><a href="https://accountableai.in" target="_blank" rel="noopener" style="color:var(--purple);text-decoration:none">Accountable.ai</a>, an AI study planner on Android, and <a href="https://peacecore.in" target="_blank" rel="noopener" style="color:var(--purple);text-decoration:none">PeaceCore</a>, a developer-hiring platform on AWS — designed, built and shipped end to end.</p>
             </div>
           </div>
 
@@ -1367,7 +1390,7 @@ body.locked{ overflow:hidden; }
 
       <div>
         <div class="foot-brand">karan.kansal</div>
-        <p>Software Engineer based in India. Java, Spring Boot and Spring AI — backends, and the AI layer on top of them.</p>
+        <p>Software Engineer based in India. Java and Python backends, full-stack products, and the AI layer on top of them.</p>
         <div class="foot-social">
           <a href="https://github.com/iamkarankansal" target="_blank" rel="noopener" aria-label="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
@@ -1398,8 +1421,10 @@ body.locked{ overflow:hidden; }
       <div>
         <h5>Projects</h5>
         <ul class="foot-links">
+          <li><a href="https://accountableai.in" target="_blank" rel="noopener">Accountable.ai</a></li>
+          <li><a href="https://peacecore.in" target="_blank" rel="noopener">PeaceCore</a></li>
+          <li><a href="https://github.com/iamkarankansal/voicerag-studio" target="_blank" rel="noopener">VoiceRAG Studio</a></li>
           <li><a href="https://github.com/iamkarankansal/Papermind" target="_blank" rel="noopener">PaperMind</a></li>
-          <li><a href="https://github.com/iamkarankansal/PDF_RAG" target="_blank" rel="noopener">PDF RAG</a></li>
           <li><a href="https://github.com/iamkarankansal/Vibe_Coding_Agent" target="_blank" rel="noopener">Vibe Coding Agent</a></li>
           <li><a href="assets/Karan_Kansal_Resume.pdf" download>Résumé (PDF)</a></li>
         </ul>
@@ -1450,12 +1475,101 @@ body.locked{ overflow:hidden; }
    ============================================================ */
 const PROJECTS = [
   {
+    id:'accountable',
+    name:'Accountable.ai',
+    category:'Mobile · AI Product',
+    accent:'o',
+    tagline:'An AI study planner where someone is actually watching — your mentor gets an honest report every day.',
+    short:'Android app for exam aspirants: plan the day by chatting with an AI (text, voice note or a photo of a to-do list), check in at night, and a verified mentor gets daily, weekly and monthly email reports. Live and free.',
+    cover:'',
+    video:'',
+    github:'',
+    demo:'https://accountableai.in',
+    demoLabel:'Visit accountableai.in',
+    note:'Live on Android · source is private',
+    meta:[
+      { k:'Role',   v:'Solo — product, app & backend' },
+      { k:'Stack',  v:'React Native · Supabase · OpenAI' },
+      { k:'Status', v:'Live, free for everyone' }
+    ],
+    overview:[
+      'Making a study plan is easy; following it is hard. Consistency breaks because nobody is checking on you, and because you can\'t see whether you are actually on track. Accountable.ai fixes both: a mentor — a parent, teacher or senior — verifies with an email code and then receives an honest report of every day.',
+      'Students plan each morning by chatting with the AI in English or Hinglish — typing, sending a voice note, or a photo of their to-do list — then lock the plan and check in at night. The app is built with Expo and React Native on a local-first store synced to Supabase Postgres with row-level security, Firebase Auth as the identity provider, and Supabase Edge Functions for the AI, email and an hourly reports cron.'
+    ],
+    highlights:[
+      '<b>AI planning in chat</b> with OpenAI JSON-schema outputs — text, <b>photo understanding</b> and <b>voice transcription</b>, Hinglish and English, plans merging across messages, off-topic guardrails and an offline parser as fallback.',
+      '<b>Mentor reports</b> by email (Resend) — daily, late-update, weekly, monthly and yearly — driven by <b>pg_cron</b> and an Edge Function, including holiday and missed check-in notices.',
+      '<b>Supabase Postgres with row-level security</b> keyed on the Firebase ID token, RPC functions and a local-first store with cloud sync, so history comes back on a new phone.',
+      'Progress tracking with a heatmap calendar, streaks and monthly insights, plus <b>study groups</b> with a weekly league, pokes and 7-day duels.',
+      'Shipped as a self-updating APK with a marketing site, privacy policy, terms, account deletion and guardian consent; 85 Vitest unit tests, ESLint and strict TypeScript.'
+    ],
+    stack:['React Native','Expo','TypeScript','Supabase','PostgreSQL','OpenAI','Firebase Auth','Edge Functions']
+  },
+  {
+    id:'peacecore',
+    name:'PeaceCore',
+    category:'Full Stack · Startup',
+    accent:'',
+    tagline:'A live startup platform connecting clients with vetted remote developers.',
+    short:'Customer-facing platform live on AWS: Spring Boot REST APIs for developer profiles, job applications and admin workflows, Spring Security + JWT auth with Google Sign-In and email OTP, and a React frontend.',
+    cover:'',
+    video:'',
+    github:'',
+    demo:'https://peacecore.in',
+    demoLabel:'Visit peacecore.in',
+    note:'Live on AWS · source is private',
+    meta:[
+      { k:'Role',   v:'Full stack & deployment' },
+      { k:'Stack',  v:'Java · Spring Boot · React' },
+      { k:'Hosting',v:'AWS EC2 · Docker Compose' }
+    ],
+    overview:[
+      'PeaceCore is a real business, not a demo: clients come to it to find vetted remote developers, developers apply and manage their profiles, and admins move applications through a reviewed workflow.',
+      'The backend is a Spring Boot application with REST APIs for profiles, applications and admin work, a Flyway-versioned PostgreSQL schema and status history on every application. Authentication runs on Spring Security with JWT, rotating refresh tokens, Google Sign-In, email OTP and role-based access. It runs on AWS EC2 under Docker Compose, with Caddy as the reverse proxy for automatic HTTPS.'
+    ],
+    highlights:[
+      '<b>Customer-facing</b> startup platform, <b>deployed and live on AWS</b>, connecting clients with vetted remote developers.',
+      '<b>REST APIs</b> for developer profiles, job applications and admin workflows over a <b>Flyway</b>-versioned <b>PostgreSQL</b> schema, with application status history.',
+      'Auth with <b>Spring Security + JWT</b> — rotating refresh tokens, <b>Google Sign-In</b>, email OTP and <b>role-based access</b> (Developer / Admin).',
+      '<b>Async transactional emails</b> with retry (Brevo); deployed on <b>AWS EC2</b> with <b>Docker Compose</b> and Caddy for automatic HTTPS.'
+    ],
+    stack:['Java','Spring Boot','Spring Security','PostgreSQL','React','JWT','Docker','AWS EC2']
+  },
+  {
+    id:'voicerag',
+    name:'VoiceRAG Studio',
+    category:'AI · Voice Agents',
+    accent:'c',
+    tagline:'Talk to your documents — a real-time voice agent that answers with citations.',
+    short:'Real-time voice AI agent on LiveKit, switchable between OpenAI Realtime and Gemini Live, answering from knowledge bases built from links, text and documents via RAG tool calling over Qdrant.',
+    cover:'',
+    video:'',
+    github:'https://github.com/iamkarankansal/voicerag-studio',
+    demo:'',
+    meta:[
+      { k:'Role',   v:'Solo — end to end' },
+      { k:'Stack',  v:'Python · LiveKit · FastAPI' },
+      { k:'Models', v:'OpenAI Realtime · Gemini Live' }
+    ],
+    overview:[
+      'Voice assistants are quick to talk and slow to be right. VoiceRAG Studio keeps the speed of speech-to-speech models but makes every answer come from a knowledge base the user built — and says so.',
+      'Users build knowledge bases from links, text and PDF or DOCX files. A LiveKit agent, switchable between OpenAI Realtime and Gemini Live, retrieves from Qdrant through a tool call, answers with citations and declines questions outside the knowledge base. A FastAPI and PostgreSQL backend sits behind a React and TypeScript UI that shows live transcripts, citations and latency metrics.'
+    ],
+    highlights:[
+      '<b>Real-time voice AI agent</b> on <b>LiveKit</b>, switchable between <b>OpenAI Realtime</b> and <b>Gemini Live</b> speech-to-speech models.',
+      'Knowledge bases built from links, text and documents (PDF / DOCX), queried through <b>RAG tool calling</b> over <b>Qdrant</b> with cited answers and out-of-scope refusals.',
+      '<b>FastAPI + PostgreSQL</b> backend with a <b>React / TypeScript</b> UI showing live transcripts, citations and latency metrics.',
+      'Shipped with <b>Docker Compose</b> and <b>GitHub Actions</b>.'
+    ],
+    stack:['Python','LiveKit','OpenAI Realtime','Gemini Live','FastAPI','Qdrant','React','Docker']
+  },
+  {
     id:'papermind',
     name:'PaperMind',
     category:'Backend · RAG',
     accent:'b',
     tagline:'A multi-tenant RAG application that answers from your documents — and shows you where.',
-    short:'Spring Boot + Spring AI app answering document-grounded questions with citations across PDF, DOCX, TXT, Markdown and CSV. React + TypeScript front end, JWT-secured, with per-user document and vector isolation.',
+    short:'Spring Boot + Spring AI app answering document-grounded questions with citations across PDF, DOCX, TXT, Markdown and CSV. pgvector search, SSE streaming, JWT-secured with per-user document and vector isolation.',
     cover:'',
     video:'',
     github:'https://github.com/iamkarankansal/Papermind',
@@ -1467,15 +1581,43 @@ const PROJECTS = [
     ],
     overview:[
       'A document you can ask questions of is only worth something if you can check the answer. PaperMind is built around that: every response is grounded in the user\'s own uploaded files and comes back with citations pointing at where it came from.',
-      'The backend is a layered Spring Boot application — Controller, Service and Repository, with DTOs and validation at the edges. Underneath it the RAG pipeline handles token-based chunking, pgvector similarity search, history-aware query rewriting and asynchronous ingestion, streaming answers back over SSE. Spring Security and JWT keep each user\'s documents and vectors isolated from everyone else\'s, with conversational memory persisted in PostgreSQL.'
+      'The backend is a layered Spring Boot application — Controller, Service and Repository, with DTOs and validation at the edges. Underneath it the RAG pipeline handles token-based chunking, pgvector indexing and similarity search, history-aware query rewriting and asynchronous ingestion, streaming answers back over SSE. Spring Security and JWT keep each user\'s documents and vectors isolated from everyone else\'s, with conversational memory persisted in PostgreSQL.'
     ],
     highlights:[
-      'Multi-tenant <b>RAG</b> application on <b>Spring Boot</b> and <b>Spring AI</b>, answering with citations across <b>PDF, DOCX, TXT, Markdown and CSV</b>.',
-      '<b>REST APIs</b> for authentication, document management, semantic search, chat and conversations, built on Spring Data JPA with DTOs, validation and a layered Controller–Service–Repository architecture.',
-      'RAG pipeline with <b>OpenAI</b> and <b>pgvector</b> similarity search — token-based chunking, history-aware query rewriting, asynchronous ingestion and <b>SSE</b> streaming for real-time responses.',
-      '<b>React + TypeScript</b> front end over a full-stack app secured with <b>JWT + Spring Security</b>, enforcing per-user document and vector isolation plus persistent conversational memory in PostgreSQL.'
+      '<b>Scalable, multi-tenant RAG</b> application on <b>Spring Boot</b> and <b>Spring AI</b>, answering with citations across <b>PDF, DOCX, TXT, Markdown and CSV</b>.',
+      '<b>REST APIs</b> for authentication, document management, semantic search and chat, built on Spring Data JPA with DTOs, validation and a layered Controller–Service–Repository design.',
+      'RAG pipeline with <b>OpenAI</b>, a <b>pgvector index and similarity-search queries</b>, token-based chunking, history-aware query rewriting, <b>asynchronous</b> ingestion and <b>SSE</b> streaming.',
+      'Full-stack app secured with <b>JWT + Spring Security</b>, enforcing <b>per-user document and vector isolation</b> and persistent conversational memory in PostgreSQL; React front end.'
     ],
     stack:['Java','Spring Boot','Spring AI','PostgreSQL','pgvector','React','TypeScript','JWT','Docker']
+  },
+  {
+    id:'vibe-agent',
+    name:'Vibe Coding Agent',
+    category:'AI · Agents',
+    accent:'p',
+    tagline:'A terminal coding agent that plans, acts, and then checks its own work.',
+    short:'Terminal-based AI coding agent on LangGraph with ReAct-style reasoning — dedicated planning, tool-execution and reflection nodes, real-time streaming, resumable sessions, and guarded tool calls that stay inside the sandbox.',
+    cover:'',
+    video:'',
+    github:'https://github.com/iamkarankansal/Vibe_Coding_Agent',
+    demo:'',
+    meta:[
+      { k:'Role',  v:'Solo — design & build' },
+      { k:'Stack', v:'Python · LangGraph' },
+      { k:'State', v:'MongoDB checkpointing' }
+    ],
+    overview:[
+      'Most coding assistants answer once and stop. Real work needs planning, running something, looking at what actually happened, and going round again.',
+      'Vibe Coding Agent runs that loop explicitly. LangGraph gives it dedicated nodes for planning, tool execution and reflection in a ReAct-style cycle, so a multi-step task is a graph rather than one long prompt. Sessions checkpoint to MongoDB, so a run can be resumed instead of restarted, and every tool call that touches the file system or a package manager passes through a guard that keeps it inside the execution environment.'
+    ],
+    highlights:[
+      'Terminal-based AI coding agent engineered on <b>LangGraph</b> with <b>ReAct-style reasoning</b> and dedicated planning, tool-execution and reflection nodes for multi-step coding tasks.',
+      'Real-time <b>streaming responses</b> with <b>MongoDB</b>-based checkpointing, so sessions persist and can be resumed rather than started over.',
+      '<b>Guarded tool-calling</b> for sandboxed file-system and package-manager operations, keeping agent actions safe within the execution environment.',
+      'Prompt engineering across the node graph to keep planning, acting and reflecting as distinct, inspectable steps.'
+    ],
+    stack:['Python','LangGraph','MongoDB','Docker','Prompt Engineering']
   },
   {
     id:'pdf-rag',
@@ -1504,34 +1646,6 @@ const PROJECTS = [
       '<b>Docker Dev Containers</b> for a reproducible, portable development environment.'
     ],
     stack:['Python','LangChain','OpenAI','Qdrant','FastAPI','MongoDB','Docker']
-  },
-  {
-    id:'vibe-agent',
-    name:'Vibe Coding Agent',
-    category:'AI · Agents',
-    accent:'p',
-    tagline:'A terminal coding agent that plans, acts, and then checks its own work.',
-    short:'Terminal-based AI coding agent on LangGraph with ReAct-style reasoning — dedicated planning, tool-execution and reflection nodes, resumable sessions, and guarded tool calls that stay inside the sandbox.',
-    cover:'',
-    video:'',
-    github:'https://github.com/iamkarankansal/Vibe_Coding_Agent',
-    demo:'',
-    meta:[
-      { k:'Role',  v:'Solo — design & build' },
-      { k:'Stack', v:'Python · LangGraph' },
-      { k:'State', v:'MongoDB checkpointing' }
-    ],
-    overview:[
-      'Most coding assistants answer once and stop. Real work needs planning, running something, looking at what actually happened, and going round again.',
-      'Vibe Coding Agent runs that loop explicitly. LangGraph gives it dedicated nodes for planning, tool execution and reflection in a ReAct-style cycle, so a multi-step task is a graph rather than one long prompt. Sessions checkpoint to MongoDB, so a run can be resumed instead of restarted, and every tool call that touches the file system or a package manager passes through a guard that keeps it inside the execution environment.'
-    ],
-    highlights:[
-      'Terminal-based AI coding agent engineered on <b>LangGraph</b> with <b>ReAct-style reasoning</b> and dedicated planning, tool-execution and reflection nodes for multi-step coding tasks.',
-      'Real-time <b>streaming responses</b> with <b>MongoDB</b>-based checkpointing, so sessions persist and can be resumed rather than started over.',
-      '<b>Guarded tool-calling</b> for sandboxed file-system and package-manager operations, keeping agent actions safe within the execution environment.',
-      'Prompt engineering across the node graph to keep planning, acting and reflecting as distinct, inspectable steps.'
-    ],
-    stack:['Python','LangGraph','MongoDB','Docker','Prompt Engineering']
   }
 ];
 
@@ -1548,6 +1662,12 @@ const PROJECTS = [
    sheet = the panel fill. themeArt() picks the active set. */
 const ART_SETS = {
   dark: {
+    'accountable':{ c1:'#1C0E19', c2:'#3A1530', accent:'#FB7185', motif:'phone',
+                    fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
+    'peacecore':  { c1:'#0A1A16', c2:'#103A30', accent:'#34D399', motif:'network',
+                    fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
+    'voicerag':   { c1:'#1A1306', c2:'#3A2A0E', accent:'#FBBF24', motif:'voice',
+                    fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
     'papermind':  { c1:'#0F1328', c2:'#152A50', accent:'#60A5FA', motif:'chat',
                     fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
     'pdf-rag':    { c1:'#0C1A26', c2:'#113044', accent:'#22D3EE', motif:'vectors',
@@ -1556,6 +1676,12 @@ const ART_SETS = {
                     fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' }
   },
   light: {
+    'accountable':{ c1:'#FEF3F5', c2:'#FADDE3', accent:'#E11D48', motif:'phone',
+                    fg:'#4A1426', ink:'#4A1426', sheet:'#FFFFFF', label:'#3D0F1F' },
+    'peacecore':  { c1:'#F0FBF6', c2:'#D3F0E3', accent:'#047857', motif:'network',
+                    fg:'#0F3A2C', ink:'#0F3A2C', sheet:'#FFFFFF', label:'#0B3024' },
+    'voicerag':   { c1:'#FEF9EE', c2:'#F8EACB', accent:'#B45309', motif:'voice',
+                    fg:'#43300C', ink:'#43300C', sheet:'#FFFFFF', label:'#3A280A' },
     'papermind':  { c1:'#F3F6FE', c2:'#DCE6FA', accent:'#2563EB', motif:'chat',
                     fg:'#17265A', ink:'#22306A', sheet:'#FFFFFF', label:'#141F4A' },
     'pdf-rag':    { c1:'#F0F9FC', c2:'#D5EAF3', accent:'#0E7490', motif:'vectors',
@@ -1672,7 +1798,99 @@ function motifVectors(a){     /* PDF RAG — a document embedded, then searched 
     +   'stroke="' + a.accent + '" stroke-width="2.5" stroke-dasharray="8 8"/>';
 }
 
-const MOTIFS = { chat:motifChat, vectors:motifVectors, terminal:motifTerminal };
+function motifPhone(a){       /* Accountable.ai — today's plan, the streak, the mentor's report */
+  let rows = '';
+  [0,1,2,3].forEach(function(i){
+    const y = 176 + i * 36, done = i < 2;
+    rows += '<circle cx="602" cy="' + y + '" r="9" fill="' + (done ? a.accent : 'none') + '" '
+          + 'stroke="' + a.accent + '" stroke-width="2.5"/>'
+          + (done ? '<path d="M597 ' + y + ' l3.5 3.5 6.5 -7" fill="none" stroke="' + a.sheet + '" stroke-width="2.5" '
+                  + 'stroke-linecap="round" stroke-linejoin="round"/>' : '')
+          + '<rect x="620" y="' + (y - 4.5) + '" width="' + [72,56,80,48][i] + '" height="9" rx="4.5" '
+          + 'fill="' + a.fg + '" opacity="' + (done ? '.22' : '.42') + '"/>';
+  });
+  let heat = '';
+  [.25,.9,.6,1,.9,.4,1].forEach(function(o, i){
+    heat += '<rect x="' + (588 + i * 17) + '" y="326" width="13" height="13" rx="3" fill="' + a.accent + '" opacity="' + o + '"/>';
+  });
+  return ''
+    /* the phone */
+    + '<rect x="566" y="100" width="164" height="300" rx="28" fill="' + a.sheet + '" fill-opacity=".08" '
+    +   'stroke="' + a.fg + '" stroke-opacity=".3" stroke-width="2.5"/>'
+    + '<rect x="626" y="114" width="44" height="7" rx="3.5" fill="' + a.fg + '" opacity=".25"/>'
+    /* today's plan, locked */
+    + '<rect x="586" y="140" width="80" height="9" rx="4.5" fill="' + a.accent + '" opacity=".9"/>'
+    + '<path d="M700 138 v-4 a6 6 0 0 1 12 0 v4" fill="none" stroke="' + a.accent + '" stroke-width="2.5"/>'
+    + '<rect x="697" y="138" width="18" height="13" rx="3" fill="' + a.accent + '"/>'
+    + rows
+    /* streak heatmap */
+    + '<rect x="586" y="306" width="54" height="7" rx="3.5" fill="' + a.fg + '" opacity=".3"/>'
+    + heat
+    /* the mentor's report, on its way */
+    + '<rect x="498" y="228" width="90" height="62" rx="12" fill="' + a.sheet + '" fill-opacity=".95" '
+    +   'stroke="' + a.fg + '" stroke-opacity=".2" stroke-width="1.5"/>'
+    + '<path d="M508 240 l35 24 35 -24" fill="none" stroke="' + a.accent + '" stroke-width="3" '
+    +   'stroke-linecap="round" stroke-linejoin="round"/>';
+}
+
+function motifVoice(a){       /* VoiceRAG Studio — speech in, a cited answer out */
+  const H = [18,34,56,40,70,46,28,52,74,44,30,58,36,20,30];
+  let wave = '';
+  H.forEach(function(h, i){
+    wave += '<rect x="' + (604 + i * 10) + '" y="' + (196 - h / 2) + '" width="5" height="' + h + '" rx="2.5" '
+          + 'fill="' + a.accent + '" opacity="' + (0.45 + (i % 3) * 0.2).toFixed(2) + '"/>';
+  });
+  let ans = '';
+  [0,1].forEach(function(i){
+    ans += '<rect x="560" y="' + (282 + i * 20) + '" width="' + [150,112][i] + '" height="9" rx="4.5" '
+         + 'fill="' + a.ink + '" opacity=".3"/>';
+  });
+  return ''
+    /* the microphone */
+    + '<circle cx="548" cy="196" r="44" fill="' + a.accent + '" fill-opacity=".14" stroke="' + a.accent + '" '
+    +   'stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 7"/>'
+    + '<circle cx="548" cy="196" r="28" fill="' + a.accent + '"/>'
+    + '<rect x="541" y="180" width="14" height="24" rx="7" fill="' + a.sheet + '"/>'
+    + '<path d="M535 198 a13 13 0 0 0 26 0 M548 211 v6" fill="none" stroke="' + a.sheet + '" stroke-width="2.5" stroke-linecap="round"/>'
+    /* live waveform */
+    + wave
+    /* the grounded answer with its citation */
+    + '<rect x="540" y="262" width="210" height="96" rx="16" fill="' + a.sheet + '" fill-opacity=".95" '
+    +   'stroke="' + a.fg + '" stroke-opacity=".2" stroke-width="1.5"/>'
+    + ans
+    + '<rect x="560" y="322" width="96" height="22" rx="11" fill="' + a.accent + '" opacity=".25"/>'
+    + '<circle cx="573" cy="333" r="5" fill="' + a.accent + '"/>'
+    + '<rect x="584" y="329" width="58" height="7" rx="3.5" fill="' + a.accent + '" opacity=".9"/>';
+}
+
+function motifNetwork(a){     /* PeaceCore — a client connected to vetted developers */
+  const cx = 632, cy = 238;
+  const DEV = [[632,114],[740,170],[740,300],[632,362],[524,300],[524,170]];
+  let links = '', devs = '';
+  DEV.forEach(function(d, i){
+    links += '<line x1="' + cx + '" y1="' + cy + '" x2="' + d[0] + '" y2="' + d[1] + '" stroke="' + a.fg + '" '
+           + 'stroke-opacity=".28" stroke-width="2" stroke-dasharray="6 6"/>';
+    const vetted = i % 2 === 0;
+    devs += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="22" fill="' + a.sheet + '" fill-opacity=".92" '
+          + 'stroke="' + (vetted ? a.accent : a.fg) + '" stroke-opacity="' + (vetted ? 1 : .25) + '" stroke-width="2.5"/>'
+          + '<circle cx="' + d[0] + '" cy="' + (d[1] - 5) + '" r="6" fill="' + a.ink + '" opacity=".35"/>'
+          + '<path d="M' + (d[0] - 10) + ' ' + (d[1] + 12) + ' a10 8 0 0 1 20 0" fill="' + a.ink + '" opacity=".35"/>'
+          + (vetted ? '<circle cx="' + (d[0] + 16) + '" cy="' + (d[1] - 16) + '" r="8" fill="' + a.accent + '"/>'
+                    + '<path d="M' + (d[0] + 12) + ' ' + (d[1] - 16) + ' l3 3 5 -6" fill="none" stroke="' + a.sheet + '" '
+                    + 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' : '');
+  });
+  return ''
+    + links
+    /* the client, secured */
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="46" fill="' + a.accent + '" fill-opacity=".16" stroke="' + a.accent + '" stroke-width="2.5"/>'
+    + '<path d="M' + cx + ' 214 l20 8 v14 c0 14 -9 22 -20 27 c-11 -5 -20 -13 -20 -27 v-14 z" fill="' + a.accent + '"/>'
+    + '<path d="M' + (cx - 8) + ' 238 l6 6 11 -12" fill="none" stroke="' + a.sheet + '" stroke-width="3" '
+    +   'stroke-linecap="round" stroke-linejoin="round"/>'
+    + devs;
+}
+
+const MOTIFS = { chat:motifChat, vectors:motifVectors, terminal:motifTerminal,
+                 phone:motifPhone, voice:motifVoice, network:motifNetwork };
 
 function portraitArt(){
   return ''
@@ -1829,8 +2047,9 @@ function openProject(i){
   +   '</div>'
 
   +   '<div class="modal-links">'
-  +     '<a class="btn btn-dark" href="' + p.github + '" target="_blank" rel="noopener">' + ICON_GH + ' View Source</a>'
-  +     (p.demo ? '<a class="btn btn-light" href="' + p.demo + '" target="_blank" rel="noopener">' + ICON_LINK + ' Live Demo</a>' : '')
+  +     (p.demo ? '<a class="btn btn-dark" href="' + p.demo + '" target="_blank" rel="noopener">' + ICON_LINK + ' ' + (p.demoLabel || 'Live Demo') + '</a>' : '')
+  +     (p.github ? '<a class="btn ' + (p.demo ? 'btn-light' : 'btn-dark') + '" href="' + p.github + '" target="_blank" rel="noopener">' + ICON_GH + ' View Source</a>' : '')
+  +     (p.note ? '<span class="modal-note">' + p.note + '</span>' : '')
   +   '</div>'
 
   +   '<div class="modal-block">'
