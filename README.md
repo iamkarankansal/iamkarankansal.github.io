@@ -12,20 +12,20 @@ Plain HTML, CSS and JavaScript in a single file — no framework, no build step,
 Project cover art is generated in-page as SVG, so the site ships with one photo and a PDF and
 nothing else.
 
-**Dark and light themes.** Dark is black through deep indigo; light is white through pale
-lavender. The toggle sits in the nav (and in the mobile menu). A first visit follows the OS
-setting; after that the visitor's choice is remembered in `localStorage`, and an inline
-`<head>` script applies it before paint so there's no flash.
+**Dark and light themes.** Dark is near-black with ivory type and an orange accent; light is warm
+paper with deep orange. The toggle sits in the nav. A first visit follows the OS setting; after
+that the visitor's choice is remembered in `localStorage`, and an inline `<head>` script applies it
+before paint so there's no flash.
 
-The hero runs a canvas code animation behind the whole section, repainting in the active
-theme's palette. It pauses when off-screen or when the tab is hidden, and falls back to a
-single static frame under `prefers-reduced-motion`.
+The hero portrait is drawn as a halftone on canvas from `assets/profile.jpeg` — dot size follows
+brightness, the white studio backdrop is cut away, and dots near the pointer swell. The About
+section has a dot-field canvas with three states (Schema, Contracts, Inference) switched by the
+Data / API / AI buttons. Both respect `prefers-reduced-motion`.
 
 - Responsive down to 360px, no horizontal overflow
 - Keyboard accessible — project cards are buttons, `Esc` closes the expanded view
-- Custom floating scrollbar; native scrolling untouched
-- Circular portrait with a conic gradient ring
-- Fonts: Fraunces, Inter, JetBrains Mono, with system fallbacks
+- Scroll progress bar; native scrolling untouched
+- Fonts: Instrument Serif, DM Sans, JetBrains Mono, with system fallbacks
 
 ## Projects featured
 
@@ -58,9 +58,9 @@ assets/       profile photo + résumé PDF
 ### Editing
 
 - **Page text** — edit the HTML. Sections are commented and numbered.
-- **Projects** — edit the `PROJECTS` array in the `<script>` block. Cards and expanded views
-  both build from it, so each project is defined once. The grid is three columns on desktop,
-  two on tablet, one on phone.
+- **Projects** — edit the `PROJECTS` array in the `<script>` block. The work list and the
+  write-ups both build from it. The first `FEATURED` (4) render as large rows, the rest as
+  compact rows.
 - **Live demo buttons** — set `demo: 'https://...'` on a project; `''` hides the button.
 - **Cover art** — `ART_SETS.dark` and `ART_SETS.light` hold two gradient stops, an accent and
   a motif per project. Motifs available: `chat` (a grounded answer with its citation), `phone` (a locked daily plan, streak and mentor email), `voice` (a mic, waveform and cited answer), `network` (a client linked to vetted developers),
