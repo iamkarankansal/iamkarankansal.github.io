@@ -178,6 +178,52 @@ p:last-child{ margin-bottom:0; }
 @media (prefers-reduced-motion: reduce){ .grain{ animation:none; } }
 main, footer{ position:relative; z-index:2; }
 
+/* headings slide up out of a mask when their block reveals */
+.rise h2, h2.rise{ }
+.rise h2{ clip-path:inset(0 0 100% 0); transform:translateY(.35em); transition:clip-path 1.1s var(--ease) .1s, transform 1.1s var(--ease) .1s; }
+.rise.in h2{ clip-path:inset(-10% -5% -20% -5%); transform:none; }
+h2.rise{ clip-path:inset(0 0 100% 0); transform:translateY(.35em); opacity:1; transition:clip-path 1.1s var(--ease), transform 1.1s var(--ease); }
+h2.rise.in{ clip-path:inset(-10% -5% -20% -5%); transform:none; }
+@media (prefers-reduced-motion: reduce){ .rise h2, h2.rise{ clip-path:none; transform:none; } }
+
+/* hero name: letters rise in on load */
+.hero h1 .ch{ display:inline-block; opacity:0; transform:translateY(.5em) rotate(4deg); filter:blur(8px);
+  animation:chIn 1s var(--ease) forwards; animation-delay:calc(.25s + var(--i) * 55ms); }
+@keyframes chIn{ to{ opacity:1; transform:none; filter:blur(0); } }
+.hero-sub, .hero-actions, .kicker{ opacity:0; animation:fadeUp .9s var(--ease) forwards; }
+.kicker{ animation-delay:.2s; } .hero-sub{ animation-delay:.9s; } .hero-actions{ animation-delay:1.05s; }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){
+  .hero h1 .ch, .hero-sub, .hero-actions, .kicker{ animation:none; opacity:1; transform:none; filter:none; }
+}
+
+/* tech marquee */
+.marquee{ position:relative; z-index:2; padding-block:clamp(34px,5vw,56px); overflow:hidden; border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.mq-row{ display:flex; width:max-content; animation:mq 48s linear infinite; }
+.mq-row + .mq-row{ margin-top:10px; animation-direction:reverse; animation-duration:60s; }
+.mq-row span{ font-family:var(--serif); font-size:clamp(34px,4.6vw,64px); line-height:1.15; letter-spacing:-.02em; white-space:nowrap; padding-right:.5em; color:var(--text); }
+.mq-row + .mq-row span{ font-style:italic; color:transparent; -webkit-text-stroke:1px rgba(var(--ink-rgb),.45); }
+.mq-row span i{ font-style:normal; color:var(--accent); -webkit-text-stroke:0; font-size:.45em; vertical-align:middle; margin-left:.5em; }
+.marquee:hover .mq-row{ animation-play-state:paused; }
+.mq-row span:hover{ color:var(--accent); -webkit-text-stroke:0; }
+@keyframes mq{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){ .mq-row{ animation:none; } }
+
+/* 3D tilt on project shots */
+.feature{ perspective:1400px; }
+.shot{ transform-style:preserve-3d; will-change:transform; transition:border-color .35s var(--ease), transform .6s var(--ease), box-shadow .6s var(--ease); }
+.shot.tilting{ transition:border-color .35s var(--ease), transform .08s linear, box-shadow .3s var(--ease); box-shadow:0 40px 80px -40px rgba(0,0,0,.6); }
+.shot::after{ content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%), rgba(var(--accent-rgb),.14), transparent 45%);
+  opacity:0; transition:opacity .4s var(--ease); }
+.shot{ position:relative; }
+.shot.tilting::after{ opacity:1; }
+
+/* magnetic pills */
+.pill, .nav-cta, .shot-open{ transition:background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease), transform .35s var(--ease); }
+
 /* scroll progress */
 .progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:120; }
 
@@ -623,7 +669,7 @@ footer{ background:rgba(var(--ink-rgb),.02); border-top:1px solid var(--line); p
       <img id="halftoneImg" src="assets/profile.jpeg" alt="Portrait of Karan Kansal" hidden>
     </div>
     <p class="mono kicker">Java · Spring Boot · Applied AI</p>
-    <h1>Karan <em>Kansal</em></h1>
+    <h1 id="heroName" aria-label="Karan Kansal">Karan <em>Kansal</em></h1>
     <p class="hero-sub">I build <b>production backends</b> in Java and Spring Boot, and the <b>AI layer</b> that sits on top of them.</p>
     <div class="hero-actions">
       <a class="pill" href="#work">See my work
@@ -647,13 +693,19 @@ footer{ background:rgba(var(--ink-rgb),.02); border-top:1px solid var(--line); p
 <section class="numbers" aria-label="At a glance">
   <div class="wrap">
     <div class="num-grid">
-      <div class="num rise"><strong>15<sup>+</sup></strong><span>REST APIs shipped across layered Spring services</span></div>
-      <div class="num rise"><strong>10<sup>+</sup></strong><span>JPA entities modelled on PostgreSQL</span></div>
-      <div class="num rise"><strong>2</strong><span>Products live with real users — Accountable.ai and PeaceCore</span></div>
-      <div class="num rise"><strong>400<sup>+</sup></strong><span>DSA problems solved across LeetCode, GFG and Coding Ninjas</span></div>
+      <div class="num rise"><strong data-to="15">15<sup>+</sup></strong><span>REST APIs shipped across layered Spring services</span></div>
+      <div class="num rise"><strong data-to="10">10<sup>+</sup></strong><span>JPA entities modelled on PostgreSQL</span></div>
+      <div class="num rise"><strong data-to="2">2</strong><span>Products live with real users — Accountable.ai and PeaceCore</span></div>
+      <div class="num rise"><strong data-to="400">400<sup>+</sup></strong><span>DSA problems solved across LeetCode, GFG and Coding Ninjas</span></div>
     </div>
   </div>
 </section>
+
+<!-- ============ TECH MARQUEE ============ -->
+<div class="marquee" aria-label="Technologies I work with">
+  <div class="mq-row" id="mq1"></div>
+  <div class="mq-row" id="mq2" aria-hidden="true"></div>
+</div>
 
 <!-- ============ 01 ABOUT ============ -->
 <section id="about">
@@ -1726,6 +1778,92 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
 })();
 
 /* ============================================================
+   MOTION — hero letters, count-up numbers, marquee, tilt, magnets
+   ============================================================ */
+(function(){
+  // hero name: one span per letter, staggered in CSS
+  const h1 = document.getElementById('heroName');
+  if(h1 && !REDUCE){
+    let i = 0;
+    function split(node){
+      Array.from(node.childNodes).forEach(function(n){
+        if(n.nodeType === 3){
+          const frag = document.createDocumentFragment();
+          n.textContent.split('').forEach(function(c){
+            if(c === ' '){ frag.appendChild(document.createTextNode(' ')); return; }
+            const s = document.createElement('span');
+            s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i++);
+            s.setAttribute('aria-hidden', 'true');
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if(n.nodeType === 1){ split(n); }
+      });
+    }
+    split(h1);
+  }
+
+  // count-up numbers
+  const nums = document.querySelectorAll('.num strong[data-to]');
+  function count(el){
+    const to = Number(el.dataset.to), sup = el.querySelector('sup');
+    const tail = sup ? sup.outerHTML : '';
+    if(REDUCE){ return; }
+    const t0 = performance.now(), dur = 1500 + Math.min(900, to * 2);
+    (function step(now){
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.innerHTML = Math.round(to * e) + tail;
+      if(k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if('IntersectionObserver' in window){
+    const cio = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ count(en.target); cio.unobserve(en.target); } });
+    }, { threshold:.6 });
+    nums.forEach(function(n){ cio.observe(n); });
+  }
+
+  // marquee rows (content doubled so the loop is seamless)
+  const ROW1 = ['Java','Spring Boot','PostgreSQL','Redis','Docker','AWS','REST APIs','Hibernate','Spring Security','JUnit'];
+  const ROW2 = ['LangGraph','RAG','pgvector','Qdrant','LiveKit','Spring AI','FastAPI','OpenAI','MCP','React'];
+  function fill(id, words){
+    const html = words.map(function(w){ return '<span>' + w + '<i>&#10022;</i></span>'; }).join('');
+    document.getElementById(id).innerHTML = html + html;
+  }
+  fill('mq1', ROW1); fill('mq2', ROW2);
+
+  if(REDUCE || matchMedia('(hover: none)').matches) return;
+
+  // 3D tilt + spotlight on project shots (delegated: the list re-renders on theme change)
+  const work = document.getElementById('work');
+  work.addEventListener('pointermove', function(e){
+    const s = e.target.closest('.shot'); if(!s) return;
+    const r = s.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    s.classList.add('tilting');
+    s.style.transform = 'rotateX(' + ((.5 - y) * 7) + 'deg) rotateY(' + ((x - .5) * 9) + 'deg) translateZ(0)';
+    s.style.setProperty('--mx', (x * 100) + '%'); s.style.setProperty('--my', (y * 100) + '%');
+  });
+  work.addEventListener('pointerout', function(e){
+    const s = e.target.closest('.shot'); if(!s || s.contains(e.relatedTarget)) return;
+    s.classList.remove('tilting'); s.style.transform = '';
+  });
+
+  // magnetic buttons
+  document.addEventListener('pointermove', function(e){
+    const m = e.target.closest('.pill, .nav-cta');
+    document.querySelectorAll('.pill.mag, .nav-cta.mag').forEach(function(b){
+      if(b !== m){ b.classList.remove('mag'); b.style.transform = ''; }
+    });
+    if(!m) return;
+    const r = m.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    m.classList.add('mag');
+    m.style.transform = 'translate(' + (dx * .22) + 'px,' + (dy * .3) + 'px)';
+  }, { passive:true });
+})();
+
+/* ============================================================
    AMBIENT BACKGROUND — three soft glows drift slowly behind the
    page, over a faint dot grid that slides with the scroll for
    depth. Dots near the pointer brighten. Paused when the tab is
@@ -1737,11 +1875,13 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
   const GAP = 30;
   let W = 0, H = 0, dpr = 1, raf = null, t0 = performance.now();
   let px = -1e4, py = -1e4, tx = -1e4, ty = -1e4;
+  const ripples = [];
+  let gx0 = .78, gy0 = .18;
 
   const GLOWS = [
-    { x:.78, y:.18, r:.55, sx:.07, sy:.05, f:.00011, a:1 },
-    { x:.12, y:.72, r:.5,  sx:.06, sy:.08, f:.00008, a:.7 },
-    { x:.5,  y:1.05,r:.6,  sx:.1,  sy:.04, f:.00006, a:.55 }
+    { x:.78, y:.18, r:.55, sx:.12, sy:.09, f:.00022, a:1 },
+    { x:.12, y:.72, r:.5,  sx:.1,  sy:.12, f:.00017, a:.75 },
+    { x:.5,  y:1.05,r:.6,  sx:.16, sy:.06, f:.00013, a:.6 }
   ];
 
   function size(){
@@ -1761,9 +1901,13 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
 
     // drifting glows
     const big = Math.max(W, H);
+    // the first glow leans toward the pointer
+    if(tx > -1e3){ gx0 += (tx / W - gx0) * .02; gy0 += (ty / H - gy0) * .02; }
+    else { gx0 += (.78 - gx0) * .01; gy0 += (.18 - gy0) * .01; }
     GLOWS.forEach(function(g, i){
-      const gx = (g.x + Math.sin(t * g.f + i * 2.1) * g.sx) * W;
-      const gy = (g.y + Math.cos(t * g.f * 1.3 + i) * g.sy) * H;
+      const bx = i === 0 ? gx0 : g.x, by = i === 0 ? gy0 : g.y;
+      const gx = (bx + Math.sin(t * g.f + i * 2.1) * g.sx) * W;
+      const gy = (by + Math.cos(t * g.f * 1.3 + i) * g.sy) * H;
       const r = g.r * big;
       const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, r);
       const peak = (light ? .16 : .11) * g.a;
@@ -1778,13 +1922,19 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
     // pointer eases toward its target
     px += (tx - px) * .12; py += (ty - py) * .12;
 
-    // dot grid, offset by scroll for parallax
+    // dot grid, offset by scroll for parallax; click ripples travel through it
     const off = (scrollY * .18) % GAP;
     const base = light ? .09 : .065;
+    for(let k = ripples.length - 1; k >= 0; k--){ if(now - ripples[k].t > 1800) ripples.splice(k, 1); }
     for(let y = -off; y < H + GAP; y += GAP){
       for(let x = GAP / 2; x < W; x += GAP){
         const d = Math.hypot(x - px, y - py);
-        const near = Math.max(0, 1 - d / 190);
+        let near = Math.max(0, 1 - d / 190);
+        for(const rp of ripples){
+          const age = (now - rp.t) / 1800, rad = age * Math.max(W, H) * .7;
+          const band = Math.max(0, 1 - Math.abs(Math.hypot(x - rp.x, y - rp.y) - rad) / 40);
+          near = Math.max(near, band * (1 - age));
+        }
         if(near > 0){
           ctx.fillStyle = 'rgba(' + acc + ',' + (base + near * .55) + ')';
           ctx.beginPath(); ctx.arc(x, y, .9 + near * 1.3, 0, 6.2832); ctx.fill();
@@ -1799,6 +1949,10 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
   function kick(){ if(!raf) raf = requestAnimationFrame(draw); }
 
   size(); kick();
+  if(!REDUCE) addEventListener('pointerdown', function(e){
+    if(e.target.closest('a,button,summary,input,.modal')) return;
+    ripples.push({ x:e.clientX, y:e.clientY, t:performance.now() }); kick();
+  });
   addEventListener('resize', function(){ size(); kick(); });
   addEventListener('scroll', kick, { passive:true });
   addEventListener('pointermove', function(e){
