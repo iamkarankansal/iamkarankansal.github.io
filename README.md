@@ -34,6 +34,7 @@ single static frame under `prefers-reduced-motion`.
 | [Accountable.ai](https://accountableai.in) | AI study planner for exam aspirants with daily mentor reports — React Native, Supabase, OpenAI (live on Android) |
 | [PeaceCore](https://peacecore.in) | Platform connecting clients with vetted remote developers — Spring Boot, Spring Security, React, AWS EC2 (live) |
 | [VoiceRAG Studio](https://github.com/iamkarankansal/voicerag-studio) | Real-time voice agent answering from knowledge bases with citations — LiveKit, OpenAI Realtime, Gemini Live, Qdrant |
+| [TripSync](https://github.com/iamkarankansal/trypsync-app) | Group trip planner with expense splitting and an AI trip-plan agent — Spring Boot, React, MySQL, Redis, FastAPI, LangGraph |
 | [PaperMind](https://github.com/iamkarankansal/Papermind) | Multi-tenant RAG application with citations — Java, Spring Boot, Spring AI, pgvector, React |
 | [PDF RAG](https://github.com/iamkarankansal/PDF_RAG) | Semantic search and grounded Q&A over PDFs — Python, LangChain, OpenAI, Qdrant, FastAPI |
 | [Vibe Coding Agent](https://github.com/iamkarankansal/Vibe_Coding_Agent) | Terminal AI coding agent on LangGraph — ReAct reasoning, resumable sessions |
@@ -64,7 +65,7 @@ assets/       profile photo + résumé PDF
 - **Cover art** — `ART_SETS.dark` and `ART_SETS.light` hold two gradient stops, an accent and
   a motif per project. Motifs available: `chat` (a grounded answer with its citation), `phone` (a locked daily plan, streak and mentor email), `voice` (a mic, waveform and cited answer), `network` (a client linked to vetted developers),
   `vectors` (a document embedded into a searched point cloud) and `terminal` (a terminal
-  window above a reasoning loop).
+  window above a reasoning loop) and `route` (a numbered trip route beside a split bill).
 - **Colors** — CSS variables in the `:root` block at the top; `:root[data-theme="light"]`
   right below overrides the same names. Translucent accents read from `--accent-rgb` /
   `--glow-rgb` / `--blue-rgb`, so changing the brand hue is a one-line edit.

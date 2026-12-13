@@ -1058,7 +1058,7 @@ body.locked{ overflow:hidden; }
         </div>
 
         <h1>Karan Kansal</h1>
-        <p class="role">Software Engineer — Backend, Full-Stack &amp; Applied AI</p>
+        <p class="role">Software Development Engineer — Java, Spring Boot, Backend Systems &amp; Applied AI</p>
 
         <p class="intro">
           I build production backends and the AI layers on top of them — layered
@@ -1167,11 +1167,11 @@ body.locked{ overflow:hidden; }
       </div>
 
       <ul class="bullets">
-        <li><span class="dot b"></span><span>Designed and implemented <b>5+ backend modules</b> — Recruitment &amp; Onboarding, Leave Management, Exit Management and more — using <b>Spring Boot MVC</b> and object-oriented design, enforcing separation of concerns and improving maintainability and testability of business logic.</span></li>
-        <li><span class="dot c"></span><span>Built and integrated <b>15+ RESTful APIs</b> on a multi-tiered Controller, Facade, Service and Repository design with <b>Spring Data JPA (Hibernate)</b> for database persistence.</span></li>
-        <li><span class="dot o"></span><span>Designed <b>10+ JPA entity models</b> mapped to <b>PostgreSQL</b> tables, with DTOs, Bean Validation and centralized exception handling for consistent API responses.</span></li>
-        <li><span class="dot"></span><span>Developed responsive frontend features in <b>Angular</b> and <b>Vue.js</b>, integrating UI components with Spring Boot REST APIs across multiple application workflows.</span></li>
-        <li><span class="dot p"></span><span>Collaborated with <b>5+ developers</b> across frontend and backend teams in an <b>Agile/Scrum</b> setup (Git, Jira), contributing to scalable full-stack application architecture and sprint-based feature delivery.</span></li>
+        <li><span class="dot b"></span><span>Delivered <b>5+ core HRIS modules</b> — Recruitment &amp; Onboarding, Leave Management, Exit Management, etc. — in <b>Spring Boot (Spring MVC)</b>, moving end-to-end HR workflows (hiring, leave approvals, employee exits) into one system for the HR team.</span></li>
+        <li><span class="dot c"></span><span>Developed <b>15+ REST APIs</b> with <b>Spring Data JPA (Hibernate)</b> in a layered Controller–Service–Repository design, giving the Angular and Vue.js frontends a stable backend for every HR workflow.</span></li>
+        <li><span class="dot o"></span><span>Designed <b>10+ JPA entities</b> on <b>PostgreSQL</b> with DTOs, Bean Validation and global exception handling, blocking invalid data before it reached the database and giving every API one consistent error format.</span></li>
+        <li><span class="dot"></span><span>Built responsive <b>Angular</b> and <b>Vue.js</b> screens connected to the Spring Boot APIs, so HR users could complete each workflow fully from the browser.</span></li>
+        <li><span class="dot p"></span><span>Worked with <b>5+ developers</b> across frontend and backend in an <b>Agile/Scrum</b> setup (Git, Jira), taking modules from requirement to release within sprint cycles.</span></li>
       </ul>
 
       <div class="chips">
@@ -1201,6 +1201,7 @@ body.locked{ overflow:hidden; }
           <span class="chip">Tool Calling</span><span class="chip">LangGraph</span>
           <span class="chip">LangChain</span><span class="chip">Spring AI</span>
           <span class="chip">MCP</span><span class="chip">Prompt Engineering</span>
+          <span class="chip">OpenAI API</span><span class="chip">Embeddings</span><span class="chip">Vector Search</span>
         </div>
       </div>
 
@@ -1225,6 +1226,7 @@ body.locked{ overflow:hidden; }
         <h4><span class="dot b"></span>Databases</h4>
         <div class="chips">
           <span class="chip solid">PostgreSQL</span><span class="chip">MongoDB</span>
+          <span class="chip">MySQL</span><span class="chip">Redis</span>
           <span class="chip">Supabase</span><span class="chip">Flyway</span><span class="chip">SQL</span>
         </div>
       </div>
@@ -1244,7 +1246,7 @@ body.locked{ overflow:hidden; }
           <span class="chip solid">Spring Boot 3.x</span><span class="chip solid">FastAPI</span>
           <span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span>
           <span class="chip">Spring Security</span><span class="chip">SQLAlchemy</span>
-          <span class="chip">REST APIs</span><span class="chip">JWT</span>
+          <span class="chip">JDBC</span><span class="chip">REST APIs</span><span class="chip">JWT</span>
         </div>
       </div>
 
@@ -1263,7 +1265,8 @@ body.locked{ overflow:hidden; }
           <span class="chip solid">AWS (EC2)</span><span class="chip solid">Docker</span>
           <span class="chip">Docker Compose</span><span class="chip">GitHub Actions</span>
           <span class="chip">Git / GitHub</span><span class="chip">Linux</span>
-          <span class="chip">Maven</span><span class="chip">Jira</span><span class="chip">Postman</span>
+          <span class="chip">Maven</span><span class="chip">JUnit</span><span class="chip">Mockito</span>
+          <span class="chip">Jira</span><span class="chip">Postman</span>
         </div>
       </div>
 
@@ -1424,6 +1427,7 @@ body.locked{ overflow:hidden; }
           <li><a href="https://accountableai.in" target="_blank" rel="noopener">Accountable.ai</a></li>
           <li><a href="https://peacecore.in" target="_blank" rel="noopener">PeaceCore</a></li>
           <li><a href="https://github.com/iamkarankansal/voicerag-studio" target="_blank" rel="noopener">VoiceRAG Studio</a></li>
+          <li><a href="https://github.com/iamkarankansal/trypsync-app" target="_blank" rel="noopener">TripSync</a></li>
           <li><a href="https://github.com/iamkarankansal/Papermind" target="_blank" rel="noopener">PaperMind</a></li>
           <li><a href="https://github.com/iamkarankansal/Vibe_Coding_Agent" target="_blank" rel="noopener">Vibe Coding Agent</a></li>
           <li><a href="assets/Karan_Kansal_Resume.pdf" download>Résumé (PDF)</a></li>
@@ -1564,6 +1568,33 @@ const PROJECTS = [
     stack:['Python','LiveKit','OpenAI Realtime','Gemini Live','FastAPI','Qdrant','React','Docker']
   },
   {
+    id:'tripsync',
+    name:'TripSync',
+    category:'Full Stack · AI',
+    accent:'o',
+    tagline:'Plan a group trip together — itinerary, shared costs and an AI that drafts the plan.',
+    short:'Group trip-planning app on Spring Boot, React and MySQL: role-based invites, day-by-day itineraries, expense splitting settled in at most n−1 payments with Redis-cached balances, and a LangGraph agent that drafts a full trip plan.',
+    cover:'',
+    video:'',
+    github:'https://github.com/iamkarankansal/trypsync-app',
+    demo:'',
+    meta:[
+      { k:'Role',   v:'Solo — full stack' },
+      { k:'Stack',  v:'Java · Spring Boot · React' },
+      { k:'AI',     v:'FastAPI · LangGraph · OpenAI' }
+    ],
+    overview:[
+      'Planning a trip with friends usually means a group chat, a spreadsheet and someone chasing money afterwards. TripSync puts the plan, the documents and the money in one place.',
+      'The core app is Spring Boot with a React front end on MySQL, Dockerized, with JWT login. Trip owners invite members by email as Owner, Editor or Viewer, plan the trip day by day, share documents and get alerts. A separate FastAPI service runs a LangGraph agent that looks up weather, places, currency and costs, then drafts a day-wise plan the user can preview and save.'
+    ],
+    highlights:[
+      'Group trip-planning app on <b>Spring Boot + React + MySQL</b>, <b>Dockerized</b>, with secure <b>JWT</b> login, email invites with <b>Owner / Editor / Viewer</b> roles, day-by-day itineraries, shared documents and alerts.',
+      '<b>Expense splitting</b> (equal or custom) that works out who owes whom and settles the group in <b>at most n−1 payments</b>, with balances served fast from a <b>Redis</b> cache.',
+      '<b>Plan with AI</b>: an agent on <b>FastAPI + LangGraph</b> (OpenAI) checks weather, places, currency and costs, then drafts a full day-wise trip plan to preview and save.'
+    ],
+    stack:['Java','Spring Boot','MySQL','Redis','React','Python','FastAPI','LangGraph','OpenAI','Docker']
+  },
+  {
     id:'papermind',
     name:'PaperMind',
     category:'Backend · RAG',
@@ -1668,6 +1699,8 @@ const ART_SETS = {
                     fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
     'voicerag':   { c1:'#1A1306', c2:'#3A2A0E', accent:'#FBBF24', motif:'voice',
                     fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
+    'tripsync':   { c1:'#1C1208', c2:'#3D2410', accent:'#FB923C', motif:'route',
+                    fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
     'papermind':  { c1:'#0F1328', c2:'#152A50', accent:'#60A5FA', motif:'chat',
                     fg:'#FFFFFF', ink:'#0B0A18', sheet:'#E7EAF6', label:'#FFFFFF' },
     'pdf-rag':    { c1:'#0C1A26', c2:'#113044', accent:'#22D3EE', motif:'vectors',
@@ -1682,6 +1715,8 @@ const ART_SETS = {
                     fg:'#0F3A2C', ink:'#0F3A2C', sheet:'#FFFFFF', label:'#0B3024' },
     'voicerag':   { c1:'#FEF9EE', c2:'#F8EACB', accent:'#B45309', motif:'voice',
                     fg:'#43300C', ink:'#43300C', sheet:'#FFFFFF', label:'#3A280A' },
+    'tripsync':   { c1:'#FFF7EF', c2:'#FBE3CC', accent:'#C2410C', motif:'route',
+                    fg:'#4A2408', ink:'#4A2408', sheet:'#FFFFFF', label:'#3D1D06' },
     'papermind':  { c1:'#F3F6FE', c2:'#DCE6FA', accent:'#2563EB', motif:'chat',
                     fg:'#17265A', ink:'#22306A', sheet:'#FFFFFF', label:'#141F4A' },
     'pdf-rag':    { c1:'#F0F9FC', c2:'#D5EAF3', accent:'#0E7490', motif:'vectors',
@@ -1889,8 +1924,42 @@ function motifNetwork(a){     /* PeaceCore — a client connected to vetted deve
     + devs;
 }
 
+function motifRoute(a){       /* TripSync — a day-by-day route and the split bill */
+  const STOPS = [[536,330],[600,250],[684,286],[728,186]];
+  let path = 'M' + STOPS[0][0] + ' ' + STOPS[0][1];
+  for (let i = 1; i < STOPS.length; i++){
+    const p = STOPS[i - 1], q = STOPS[i];
+    path += ' Q' + ((p[0] + q[0]) / 2) + ' ' + (Math.min(p[1], q[1]) - 40) + ' ' + q[0] + ' ' + q[1];
+  }
+  let stops = '';
+  STOPS.forEach(function(s, i){
+    if (i === STOPS.length - 1) return;   /* the pin marks the last stop */
+    stops += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="15" fill="' + a.sheet + '" fill-opacity=".95" '
+           + 'stroke="' + a.accent + '" stroke-width="2.5"/>'
+           + '<text x="' + s[0] + '" y="' + (s[1] + 4.5) + '" text-anchor="middle" font-family="Inter,system-ui,sans-serif" '
+           + 'font-size="12" font-weight="700" fill="' + a.accent + '">' + (i + 1) + '</text>';
+  });
+  let rows = '';
+  [0,1,2].forEach(function(i){
+    rows += '<circle cx="' + 536 + '" cy="' + (138 + i * 20) + '" r="5" fill="' + a.ink + '" opacity=".3"/>'
+          + '<rect x="548" y="' + (134 + i * 20) + '" width="' + [42,52,36][i] + '" height="8" rx="4" fill="' + a.ink + '" opacity=".28"/>'
+          + '<rect x="' + 600 + '" y="' + (134 + i * 20) + '" width="22" height="8" rx="4" fill="' + a.accent + '" opacity=".8"/>';
+  });
+  return ''
+    /* the route */
+    + '<path d="' + path + '" fill="none" stroke="' + a.fg + '" stroke-opacity=".4" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>'
+    + stops
+    /* destination pin */
+    + '<path d="M728 128 c-14 0 -24 10 -24 23 c0 17 24 37 24 37 s24 -20 24 -37 c0 -13 -10 -23 -24 -23 z" fill="' + a.accent + '"/>'
+    + '<circle cx="728" cy="151" r="8" fill="' + a.sheet + '"/>'
+    /* the split bill */
+    + '<rect x="520" y="116" width="118" height="78" rx="14" fill="' + a.sheet + '" fill-opacity=".93" '
+    +   'stroke="' + a.fg + '" stroke-opacity=".2" stroke-width="1.5"/>'
+    + rows;
+}
+
 const MOTIFS = { chat:motifChat, vectors:motifVectors, terminal:motifTerminal,
-                 phone:motifPhone, voice:motifVoice, network:motifNetwork };
+                 phone:motifPhone, voice:motifVoice, network:motifNetwork, route:motifRoute };
 
 function portraitArt(){
   return ''
