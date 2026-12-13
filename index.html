@@ -60,6 +60,7 @@
   --line-2:    rgba(var(--ink-rgb),.18);
   --glass:     rgba(16,15,13,.72);
   --scrim:     rgba(0,0,0,.78);
+  --grain:     .07;
 
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -85,6 +86,7 @@
   --line-2:    rgba(var(--ink-rgb),.22);
   --glass:     rgba(250,247,242,.8);
   --scrim:     rgba(22,18,14,.45);
+  --grain:     .16;
 }
 
 /* ---------- 2. BASE ---------- */
@@ -160,6 +162,21 @@ p:last-child{ margin-bottom:0; }
 .rise{ opacity:0; transform:translateY(18px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
 .rise.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce){ .rise{ opacity:1; transform:none; transition:none; } }
+
+/* ambient background: drifting glow + dot grid (canvas) and film grain (svg noise) */
+.ambient{ position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+.grain{
+  position:fixed; inset:-50%; z-index:1; pointer-events:none;
+  opacity:var(--grain); mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite;
+}
+@keyframes grain{
+  0%{ transform:translate(0,0) } 20%{ transform:translate(-3%,2%) } 40%{ transform:translate(2%,-3%) }
+  60%{ transform:translate(-2%,-1%) } 80%{ transform:translate(3%,3%) } 100%{ transform:translate(0,0) }
+}
+@media (prefers-reduced-motion: reduce){ .grain{ animation:none; } }
+main, footer{ position:relative; z-index:2; }
 
 /* scroll progress */
 .progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:120; }
@@ -243,13 +260,13 @@ p:last-child{ margin-bottom:0; }
   width:min(400px, 66vw); aspect-ratio:1/1;
   margin-bottom:6px;
 }
-.halftone canvas{ width:100%; height:100%; }
-.halftone::after{ /* fade the portrait into the page */
-  content:''; position:absolute; inset:auto 0 0 0; height:38%;
-  background:linear-gradient(to top, var(--bg) 12%, transparent);
-  pointer-events:none;
+.halftone canvas, .halftone img{
+  width:100%; height:100%;
+  /* fade the portrait into the page, whatever is behind it */
+  -webkit-mask-image:linear-gradient(to bottom, #000 58%, transparent 96%);
+          mask-image:linear-gradient(to bottom, #000 58%, transparent 96%);
 }
-.halftone img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; filter:grayscale(1) contrast(1.1); }
+.halftone img{ object-fit:cover; object-position:50% 20%; filter:grayscale(1) contrast(1.1); }
 .kicker{ position:relative; z-index:2; margin-bottom:14px; }
 .hero h1{
   position:relative; z-index:2;
@@ -292,7 +309,7 @@ p:last-child{ margin-bottom:0; }
 .about-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); align-items:center; }
 .field{
   position:relative; border:1px solid var(--line); border-radius:4px;
-  background:var(--bg-2); aspect-ratio:1/1;
+  background:rgba(var(--ink-rgb),.025); aspect-ratio:1/1;
   overflow:hidden;
 }
 .field canvas{ width:100%; height:100%; }
@@ -414,7 +431,7 @@ p:last-child{ margin-bottom:0; }
 .skills-left p{ color:var(--text-2); font-size:clamp(16px,1.4vw,18px); line-height:1.75; max-width:42ch; }
 .steps{ list-style:none; margin:40px 0 0; padding:0; display:grid; gap:0; }
 .steps li{ display:flex; align-items:center; gap:18px; padding:12px 0; font-family:var(--serif); font-size:clamp(24px,2.4vw,32px); letter-spacing:-.015em; position:relative; }
-.steps li span{ width:36px; height:36px; flex:none; border-radius:50%; border:1px solid var(--line-2); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:10.5px; color:var(--accent); letter-spacing:.06em; background:var(--bg); position:relative; z-index:1; }
+.steps li span{ width:36px; height:36px; flex:none; border-radius:50%; border:1px solid var(--line-2); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:10.5px; color:var(--accent); letter-spacing:.06em; background:var(--bg-2); position:relative; z-index:1; }
 .steps li:not(:last-child)::after{ content:''; position:absolute; left:18px; top:48px; height:24px; width:1px; background:var(--line-2); }
 .acc{ border-top:1px solid var(--line); }
 .acc details{ border-bottom:1px solid var(--line); }
@@ -478,7 +495,7 @@ p:last-child{ margin-bottom:0; }
 .contact-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:44px; }
 
 /* ---------- 12. FOOTER ---------- */
-footer{ border-top:1px solid var(--line); padding:34px 0 calc(30px + env(safe-area-inset-bottom,0px)); }
+footer{ background:rgba(var(--ink-rgb),.02); border-top:1px solid var(--line); padding:34px 0 calc(30px + env(safe-area-inset-bottom,0px)); }
 .foot{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
 .foot-name{ font-family:var(--serif); font-size:28px; letter-spacing:-.01em; }
 .foot-links{ display:flex; flex-wrap:wrap; gap:6px 22px; }
@@ -550,6 +567,8 @@ footer{ border-top:1px solid var(--line); padding:34px 0 calc(30px + env(safe-ar
 
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
 <div class="nav-shell">
@@ -1707,6 +1726,93 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
 })();
 
 /* ============================================================
+   AMBIENT BACKGROUND — three soft glows drift slowly behind the
+   page, over a faint dot grid that slides with the scroll for
+   depth. Dots near the pointer brighten. Paused when the tab is
+   hidden; a single still frame under reduced motion.
+   ============================================================ */
+(function(){
+  const cv = document.getElementById('ambient');
+  const ctx = cv.getContext('2d');
+  const GAP = 30;
+  let W = 0, H = 0, dpr = 1, raf = null, t0 = performance.now();
+  let px = -1e4, py = -1e4, tx = -1e4, ty = -1e4;
+
+  const GLOWS = [
+    { x:.78, y:.18, r:.55, sx:.07, sy:.05, f:.00011, a:1 },
+    { x:.12, y:.72, r:.5,  sx:.06, sy:.08, f:.00008, a:.7 },
+    { x:.5,  y:1.05,r:.6,  sx:.1,  sy:.04, f:.00006, a:.55 }
+  ];
+
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(now){
+    raf = null;
+    const t = now - t0;
+    const light = themeName() === 'light';
+    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+    const inkc = getComputedStyle(document.documentElement).getPropertyValue('--ink-rgb').trim();
+    ctx.clearRect(0, 0, W, H);
+
+    // drifting glows
+    const big = Math.max(W, H);
+    GLOWS.forEach(function(g, i){
+      const gx = (g.x + Math.sin(t * g.f + i * 2.1) * g.sx) * W;
+      const gy = (g.y + Math.cos(t * g.f * 1.3 + i) * g.sy) * H;
+      const r = g.r * big;
+      const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, r);
+      const peak = (light ? .16 : .11) * g.a;
+      const tint = i === 1 ? (light ? '180,120,70' : '150,90,55') : acc;
+      grad.addColorStop(0, 'rgba(' + tint + ',' + peak + ')');
+      grad.addColorStop(.45, 'rgba(' + tint + ',' + (peak * .35) + ')');
+      grad.addColorStop(1, 'rgba(' + tint + ',0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    });
+
+    // pointer eases toward its target
+    px += (tx - px) * .12; py += (ty - py) * .12;
+
+    // dot grid, offset by scroll for parallax
+    const off = (scrollY * .18) % GAP;
+    const base = light ? .09 : .065;
+    for(let y = -off; y < H + GAP; y += GAP){
+      for(let x = GAP / 2; x < W; x += GAP){
+        const d = Math.hypot(x - px, y - py);
+        const near = Math.max(0, 1 - d / 190);
+        if(near > 0){
+          ctx.fillStyle = 'rgba(' + acc + ',' + (base + near * .55) + ')';
+          ctx.beginPath(); ctx.arc(x, y, .9 + near * 1.3, 0, 6.2832); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(' + inkc + ',' + base + ')';
+          ctx.fillRect(x - .7, y - .7, 1.4, 1.4);
+        }
+      }
+    }
+    if(!REDUCE && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  function kick(){ if(!raf) raf = requestAnimationFrame(draw); }
+
+  size(); kick();
+  addEventListener('resize', function(){ size(); kick(); });
+  addEventListener('scroll', kick, { passive:true });
+  addEventListener('pointermove', function(e){
+    if(e.pointerType === 'touch') return;
+    tx = e.clientX; ty = e.clientY;
+    if(px < -1e3){ px = tx; py = ty; }
+    kick();
+  }, { passive:true });
+  document.addEventListener('pointerleave', function(){ tx = ty = -1e4; });
+  document.addEventListener('visibilitychange', kick);
+  window.__redrawAmbient = kick;
+})();
+
+/* ============================================================
    THEME — dark by default; a first visit follows the OS, and an
    explicit choice is remembered. The <head> script applies it
    before paint so there's no flash.
@@ -1731,6 +1837,7 @@ function accent(alpha){ return 'rgba(' + getComputedStyle(document.documentEleme
     if(openIndex !== null) openProject(openIndex);
     if(window.__redrawHalftone) window.__redrawHalftone();
     if(window.__redrawField) window.__redrawField();
+    if(window.__redrawAmbient) window.__redrawAmbient();
   }
   btn.addEventListener('click', function(){ apply(themeName() === 'light' ? 'dark' : 'light', true); });
   media.addEventListener('change', function(ev){
