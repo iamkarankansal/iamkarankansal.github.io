@@ -34,8 +34,8 @@ Data / API / AI buttons. Both respect `prefers-reduced-motion`.
 | [Accountable.ai](https://accountableai.in) | AI study planner for exam aspirants with daily mentor reports — React Native, Supabase, OpenAI (live on Android) |
 | [PeaceCore](https://peacecore.in) | Platform connecting clients with vetted remote developers — Spring Boot, Spring Security, React, AWS EC2 (live) |
 | [VoiceRAG Studio](https://github.com/iamkarankansal/voicerag-studio) | Real-time voice agent answering from knowledge bases with citations — LiveKit, OpenAI Realtime, Gemini Live, Qdrant |
-| [TripSync](https://github.com/iamkarankansal/trypsync-app) | Group trip planner with expense splitting and an AI trip-plan agent — Spring Boot, React, MySQL, Redis, FastAPI, LangGraph |
-| [PaperMind](https://github.com/iamkarankansal/Papermind) | Multi-tenant RAG application with citations — Java, Spring Boot, Spring AI, pgvector, React |
+| [TripSync](https://github.com/iamkarankansal/trypsync-app) | Group trip planner with expense splitting and an AI trip-plan agent — Spring Boot, React, MySQL, Redis, FastAPI, LangGraph, Gemini ([live demo](https://tripsync-web-v2nz.onrender.com/)) |
+| [PaperMind](https://github.com/iamkarankansal/Papermind) | Multi-tenant RAG application with citations — Java, Spring Boot, Spring AI, Gemini, pgvector, React ([live demo](https://papermind-theta.vercel.app/)) |
 | [PDF RAG](https://github.com/iamkarankansal/PDF_RAG) | Semantic search and grounded Q&A over PDFs — Python, LangChain, OpenAI, Qdrant, FastAPI |
 | [Vibe Coding Agent](https://github.com/iamkarankansal/Vibe_Coding_Agent) | Terminal AI coding agent on LangGraph — ReAct reasoning, resumable sessions |
 

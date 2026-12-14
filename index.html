@@ -822,7 +822,7 @@ footer{ background:rgba(var(--ink-rgb),.02); border-top:1px solid var(--line); p
           <summary><div><span class="mono">03 / Intelligence</span><h3>AI &amp; Agentic Systems</h3></div><span class="plus"></span></summary>
           <div class="chips">
             <span class="chip">LLM Agents</span><span class="chip">RAG</span><span class="chip">Tool Calling</span><span class="chip">LangGraph</span><span class="chip">LangChain</span>
-            <span class="chip">Spring AI</span><span class="chip">MCP</span><span class="chip">Prompt Engineering</span><span class="chip">OpenAI API</span><span class="chip">Embeddings</span><span class="chip">Vector Search</span>
+            <span class="chip">Spring AI</span><span class="chip">MCP</span><span class="chip">Agent Orchestration</span><span class="chip">Prompt Engineering</span><span class="chip">Gemini API</span><span class="chip">OpenAI API</span><span class="chip">Embeddings</span><span class="chip">Vector Search</span><span class="chip">Transformers</span>
           </div>
         </details>
         <details>
@@ -1050,11 +1050,12 @@ const PROJECTS = [
     cover:'',
     video:'',
     github:'https://github.com/iamkarankansal/trypsync-app',
-    demo:'',
+    demo:'https://tripsync-web-v2nz.onrender.com/',
+    demoLabel:'Open live demo',
     meta:[
       { k:'Role',   v:'Solo — full stack' },
       { k:'Stack',  v:'Java · Spring Boot · React' },
-      { k:'AI',     v:'FastAPI · LangGraph · OpenAI' }
+      { k:'AI',     v:'FastAPI · LangGraph · Gemini' }
     ],
     overview:[
       'Planning a trip with friends usually means a group chat, a spreadsheet and someone chasing money afterwards. TripSync puts the plan, the documents and the money in one place.',
@@ -1063,9 +1064,9 @@ const PROJECTS = [
     highlights:[
       'Group trip-planning app on <b>Spring Boot + React + MySQL</b>, <b>Dockerized</b>, with secure <b>JWT</b> login, email invites with <b>Owner / Editor / Viewer</b> roles, day-by-day itineraries, shared documents and alerts.',
       '<b>Expense splitting</b> (equal or custom) that works out who owes whom and settles the group in <b>at most n−1 payments</b>, with balances served fast from a <b>Redis</b> cache.',
-      '<b>Plan with AI</b>: an agent on <b>FastAPI + LangGraph</b> (OpenAI) checks weather, places, currency and costs, then drafts a full day-wise trip plan to preview and save.'
+      '<b>Plan with AI</b>: an agent on <b>FastAPI + LangGraph</b> (Gemini) checks weather, places, currency and costs, then drafts a full day-wise trip plan to preview and save.'
     ],
-    stack:['Java','Spring Boot','MySQL','Redis','React','Python','FastAPI','LangGraph','OpenAI','Docker']
+    stack:['Java','Spring Boot','MySQL','Redis','React','Python','FastAPI','LangGraph','Gemini','Docker']
   },
   {
     id:'papermind',
@@ -1077,7 +1078,8 @@ const PROJECTS = [
     cover:'',
     video:'',
     github:'https://github.com/iamkarankansal/Papermind',
-    demo:'',
+    demo:'https://papermind-theta.vercel.app/',
+    demoLabel:'Open live demo',
     meta:[
       { k:'Role',    v:'Solo — full stack' },
       { k:'Stack',   v:'Java · Spring Boot · React' },
@@ -1090,10 +1092,10 @@ const PROJECTS = [
     highlights:[
       '<b>Scalable, multi-tenant RAG</b> application on <b>Spring Boot</b> and <b>Spring AI</b>, answering with citations across <b>PDF, DOCX, TXT, Markdown and CSV</b>.',
       '<b>REST APIs</b> for authentication, document management, semantic search and chat, built on Spring Data JPA with DTOs, validation and a layered Controller–Service–Repository design.',
-      'RAG pipeline with <b>OpenAI</b>, a <b>pgvector index and similarity-search queries</b>, token-based chunking, history-aware query rewriting, <b>asynchronous</b> ingestion and <b>SSE</b> streaming.',
+      'RAG pipeline with <b>Gemini</b>, a <b>pgvector index and similarity-search queries</b>, token-based chunking, history-aware query rewriting, <b>asynchronous</b> ingestion and <b>SSE</b> streaming.',
       'Full-stack app secured with <b>JWT + Spring Security</b>, enforcing <b>per-user document and vector isolation</b> and persistent conversational memory in PostgreSQL; React front end.'
     ],
-    stack:['Java','Spring Boot','Spring AI','PostgreSQL','pgvector','React','TypeScript','JWT','Docker']
+    stack:['Java','Spring Boot','Spring AI','Gemini','PostgreSQL','pgvector','React','TypeScript','JWT','Docker']
   },
   {
     id:'vibe-agent',
